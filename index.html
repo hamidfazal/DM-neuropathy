@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic Neuropathy: A GP Physician Lecture Review</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-color: #dd6b20;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Profile Card Styling */
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            flex-shrink: 0;
+        }
+
+        .profile-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.5rem;
+        }
+
+        .profile-info h3 {
+            color: var(--secondary-color);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .profile-info p {
+            font-size: 0.95rem;
+            color: #4a5568;
+            text-align: justify;
+        }
+
+        /* Main Content Styling */
+        .lecture-content {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .intro-p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        h2.section-title {
+            color: var(--primary-color);
+            font-size: 1.35rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        h3.sub-section-title {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Callout boxes */
+        .callout {
+            background-color: #fffaf0;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: bold;
+            color: #dd6b20;
+            margin-bottom: 5px;
+        }
+
+        .pearl-box {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 25px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--primary-color);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Footer / References */
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            .lecture-content {
+                padding: 20px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Profile & Introduction Section -->
+    <section class="profile-card">
+        <img src="https://i.ibb.co/Wvk1qLDZ/IMG-20260522-WA0003.jpg" alt="Dr. Hamid Fazal" class="profile-img">
+        <div class="profile-info">
+            <h2>Dr. Hamid Fazal</h2>
+            <h3>MBBS, MD (USA), PGD (Nutrition)</h3>
+            <p>Dr. Hamid Fazal is a physician working at the intersection of chronic disease and mental health. He has experience in ICU medicine, CKD and dialysis care, and served for four years as OPD In-charge managing patients with chronic kidney disease, diabetes, and hypertension. He is also involved in psychiatry community outreach services, including care for patients with neurodevelopmental and neurocognitive disorders such as epilepsy, cerebral palsy, intellectual disability, and behavioral conditions. His clinical and academic interests include neuropsychiatry, cognitive aging, dementia, nutrition in chronic disease, and psychiatric manifestations of chronic medical illnesses. He is passionate about leveraging AI-assisted tools and evidence-based approaches to develop accessible medical education resources for clinicians, students, and healthcare professionals worldwide, while working toward expanding community support services for special-needs children.</p>
+        </div>
+    </section>
+
+    <!-- Main Lecture Review Content Section -->
+    <main class="lecture-content">
+        <header>
+            <h1>Diabetic Neuropathy (DN)</h1>
+            <p>A GP Physician Lecture Review (2025–2026 Update)</p>
+        </header>
+
+        <p class="intro-p">Diabetic neuropathy is among the most common and disabling chronic complications of diabetes mellitus. It affects up to 50% of patients during the course of disease and may involve sensory, motor, autonomic, and small nerve fibers. Early identification and aggressive multifactorial management can prevent disability, foot ulcers, falls, arrhythmias, and sudden death.</p>
+
+        <h2 class="section-title">1. Definition</h2>
+        <p>Diabetic neuropathy represents clear nerve damage caused by chronic hyperglycemia and metabolic dysfunction in diabetes after strictly excluding other secondary causes. It dynamically involves:</p>
+        <ul>
+            <li>Peripheral nerves</li>
+            <li>Autonomic nervous system</li>
+            <li>Cranial nerves</li>
+            <li>Proximal nerves</li>
+            <li>Small fibers</li>
+        </ul>
+
+        <h2 class="section-title">2. Pathophysiology</h2>
+        <p>Chronic hyperglycemia activates multiple progressive biochemical pathways that cause architectural nerve damage:</p>
+        <h3 class="sub-section-title">Major Mechanisms:</h3>
+        <ul>
+            <li>Polyol pathway activation</li>
+            <li>Advanced glycation end-products (AGEs) accumulation</li>
+            <li>Oxidative stress & mitochondrial dysfunction</li>
+            <li>Ischemia and microvascular capillary injury</li>
+            <li>Neuroinflammation and Schwann cell injury</li>
+            <li>Reduced nerve growth factors</li>
+        </ul>
+        <h3 class="sub-section-title">Recent Research Emphasizes:</h3>
+        <ul>
+            <li>Nrf2 dysfunction</li>
+            <li>Cytokine cascade activation</li>
+            <li>Ferroptosis (iron-dependent programmed cell death)</li>
+            <li>Epigenetic changes and complex neuroimmune injury</li>
+        </ul>
+
+        <h2 class="section-title">3. Classification of Diabetic Neuropathy</h2>
+        
+        <h3 class="sub-section-title">A. Distal Symmetric Polyneuropathy (DSPN)</h3>
+        <p>The classic, most common clinical presentation encountered in routine general practice.</p>
+        <ul>
+            <li><strong>Features:</strong> Classic “glove and stocking” distribution, burning feet, tingling, numbness, nocturnal worsening, loss of vibration sensation, and loss of deep ankle reflexes.</li>
+            <li><strong>Complications:</strong> Foot ulceration, Charcot arthropathy, balance issues leading to falls, and minor or major lower-extremity amputation.</li>
+        </ul>
+
+        <h3 class="sub-section-title">B. Small Fiber Neuropathy</h3>
+        <p>Often presents as an early, isolated manifestation of nerve distress.</p>
+        <ul>
+            <li><strong>Symptoms:</strong> Severe burning pain, electric shock sensations, hyperalgesia, and allodynia.</li>
+            <li><strong>Clinical Note:</strong> Regular nerve conduction studies (NCS) can return completely normal results; hence, it is frequently missed in early screenings.</li>
+        </ul>
+
+        <h3 class="sub-section-title">C. Autonomic Neuropathy</h3>
+        <p>A systemic, potentially life-threatening complication affecting visceral organs.</p>
+        <ul>
+            <li><strong>Cardiovascular Autonomic Neuropathy (CAN):</strong> Resting tachycardia, orthostatic hypotension, silent myocardial infarction (MI), and an elevated risk of sudden cardiac death.</li>
+            <li><strong>Gastrointestinal:</strong> Gastroparesis causing intractable nausea and vomiting; alternating diarrhea and constipation.</li>
+            <li><strong>Genitourinary:</strong> Erectile dysfunction (ED), neurogenic bladder, and chronic urinary retention.</li>
+            <li><strong>Sudomotor Dysfunction:</strong> Anidrosis resulting in dry feet, occasionally with compensatory excess facial or truncal sweating.</li>
+        </ul>
+
+        <h3 class="sub-section-title">D. Focal Neuropathies</h3>
+        <ul>
+            <li><strong>Cranial Neuropathy:</strong> Frequently presents as acute Cranial Nerve III (oculomotor) palsy with pupillary sparing.</li>
+            <li><strong>Entrapment Neuropathies:</strong> Carpal tunnel syndrome (median nerve) and ulnar neuropathy.</li>
+        </ul>
+
+        <h3 class="sub-section-title">E. Proximal Diabetic Neuropathy (Diabetic Amyotrophy)</h3>
+        <ul>
+            <li><strong>Features:</strong> Severe, disabling unilateral or bilateral thigh pain, rapid weight loss, and profound motor weakness of the proximal lower limb muscles. Most commonly seen in elderly patients with Type 2 DM.</li>
+        </ul>
+
+        <h2 class="section-title">4. Clinical Presentation Summary</h2>
+        <div class="grid-2">
+            <div>
+                <h3 class="sub-section-title">Sensory Symptoms</h3>
+                <ul>
+                    <li><strong>Positive:</strong> Burning, tingling, pins and needles, electric shock-like neuropathic pain.</li>
+                    <li><strong>Negative:</strong> Complete numbness, loss of protective sensation, sensory ataxia.</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="sub-section-title">Motor & Autonomic</h3>
+                <ul>
+                    <li><strong>Motor:</strong> Focal weakness, foot drop, localized muscle wasting.</li>
+                    <li><strong>Autonomic:</strong> Orthostatic hypotension, gastroparesis, ED, and bladder voiding dysfunction.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">5. Screening Recommendations</h2>
+        <p>The American Diabetes Association (ADA) clinical recommendations demand:</p>
+        <ul>
+            <li>Screen all Type 2 DM patients immediately at the time of initial diagnosis.</li>
+            <li>Screen Type 1 DM patients 5 years following initial diagnosis.</li>
+            <li>Perform a comprehensive comprehensive assessment annually thereafter for all patients.</li>
+        </ul>
+
+        <h2 class="section-title">6. Bedside Examination</h2>
+        <ul>
+            <li><strong>Essential Bedside Tools:</strong> 10 g Semmes-Weinstein monofilament (assessing loss of protective sensation), 128 Hz tuning fork (vibratory perception), pinprick testing, temperature sensation assessment, and Achilles ankle reflexes.</li>
+            <li><strong>Small Fiber Specific Tests:</strong> Specialized thermal threshold testing or punch skin biopsy for intraepidermal nerve fiber density (rarely required in routine general practice).</li>
+            <li><strong>Autonomic Testing:</strong> Orthostatic blood pressure check (drop of greater than 20 mmHg systolic or greater than 10 mmHg diastolic upon standing) and heart rate variability assessment.</li>
+        </ul>
+
+        <h2 class="section-title">7. Differential Diagnosis</h2>
+        <p>Always rigorously exclude alternative etiologies before attributing neuropathy solely to diabetes:</p>
+        <div class="grid-2">
+            <ul>
+                <li>Vitamin B12 deficiency</li>
+                <li>Hypothyroidism</li>
+                <li>Alcoholic neuropathy</li>
+                <li>CKD uremic neuropathy</li>
+            </ul>
+            <ul>
+                <li>Chronic Inflammatory Demyelinating Polyneuropathy (CIDP)</li>
+                <li>Vasculitis</li>
+                <li>Drug-induced neuropathy</li>
+                <li>HIV or Amyloidosis</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">8. Diagnostic Investigations</h2>
+        <ul>
+            <li><strong>Routine Panels:</strong> HbA1c, Complete Blood Count (CBC), Serum Vitamin B12 level, TSH, Renal Function Tests (including eGFR), and Liver Function Tests (LFTs).</li>
+            <li><strong>Advanced Diagnostics:</strong> Nerve Conduction Studies / Electromyography (NCS/EMG), skin biopsy, Quantitative Sudomotor Axon Reflex Test (QSART), and formal autonomic function profiles.</li>
+        </ul>
+
+        <div class="callout">
+            <div class="callout-title">9. Important Clinical Reality: Can Neuropathy Become “Normal” Again?</div>
+            <p><strong>Early Neuropathy:</strong> Partial metabolic reversal and symptom resolution are achievable with early aggressive control.</p>
+            <p><strong>Advanced Neuropathy:</strong> Complete clinical reversal is highly uncommon once structural structural damage occurs.</p>
+            <ul>
+                <li><strong>What improves?</strong> Intractable pain scores, overall functional capacity, nerve regeneration to a minor degree, and mild autonomic symptoms.</li>
+                <li><strong>What rarely returns?</strong> Function lost to long-standing axonal death and severe structural sensory deficits.</li>
+            </ul>
+            <p><em>Current evidence base clearly suggests that tight glycemic control significantly halts progression, and early small-fiber configurations retain the capacity to regenerate.</em></p>
+        </div>
+
+        <h2 class="section-title">10. Disease-Modifying Management</h2>
+        <h3 class="sub-section-title">A. Glycemic Optimization</h3>
+        <p>The single most crucial disease-modifying strategy. HbA1c targets must be individualised (usually less than 7%). Avoid rapid, over-aggressive correction or recurrent hypoglycemia, which can cause insulin-neuritis or worsen pain profiles.</p>
+        
+        <h3 class="sub-section-title">B. Weight Reduction</h3>
+        <p>Obesity directly fuels systemic low-grade inflammation and insulin resistance. Clinical evidence heavily reinforces structured exercise, the Mediterranean diet, bariatric surgery options, and GLP-1 receptor agonists.</p>
+
+        <h3 class="sub-section-title">C. Exercise Therapy</h3>
+        <p>The premier non-pharmacological therapeutic intervention. It explicitly improves endoneurial blood flow, downregulates pro-inflammatory cytokines, enhances insulin sensitivity, and improves overall balance. The ADA increasingly emphasizes structured resistance training alongside aerobic and dedicated balance exercises.</p>
+
+        <h2 class="section-title">11. Pharmacological Management of Painful Neuropathy</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Drug Class & Agent</th>
+                    <th>Standard Daily Dose</th>
+                    <th>Clinical Advantages</th>
+                    <th>Common Side Effects</th>
+                    <th>Common Brands (Pakistan)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Duloxetine</strong><br>(SNRI)</td>
+                    <td>30–60 mg once daily</td>
+                    <td>Strongest evidence base; excellent if comorbid depression/anxiety co-exists.</td>
+                    <td>Nausea, excessive sweating, dose-dependent hypertension.</td>
+                    <td>Cymbalta, Duzela, Xeristar</td>
+                </tr>
+                <tr>
+                    <td><strong>Pregabalin</strong><br>(Gabapentinoid)</td>
+                    <td>75–300 mg/day (divided)</td>
+                    <td>Rapid onset of action; offers profound sleep architecture benefits.</td>
+                    <td>Somnolence, peripheral edema, weight gain.</td>
+                    <td>Lyrica, Pregalin, Pregabid</td>
+                </tr>
+                <tr>
+                    <td><strong>Gabapentin</strong><br>(Gabapentinoid)</td>
+                    <td>300–3600 mg/day (divided)</td>
+                    <td>More cost-effective; highly scalable in CKD patients with dose adjustment.</td>
+                    <td>Sedation, ataxia, dizziness.</td>
+                    <td>Neurontin, Gabica, Gabin</td>
+                </tr>
+                <tr>
+                    <td><strong>Tricyclic Antidepressants</strong><br>(Amitriptyline / Nortriptyline)</td>
+                    <td>10–75 mg at bedtime</td>
+                    <td>Highly economical choice; helps restore sleep patterns.</td>
+                    <td>Anticholinergic effects. <strong>Avoid in elderly or cardiac disease.</strong></td>
+                    <td>Sensival, Tryptanol</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sub-section-title">Second-Line / Adjunctive Options:</h3>
+        <ul>
+            <li><strong>Tramadol / Tapentadol:</strong> Short-term acute rescue options only due to clear physical dependence risks.</li>
+            <li><strong>Capsaicin 8% / Lidocaine 5% Patches:</strong> Highly effective for localized, focal neuropathic pain configurations.</li>
+        </ul>
+
+        <h2 class="section-title">12. Combination Therapy</h2>
+        <p>Frequently necessary in refractory clinical scenarios. Rational pairings include Duloxetine combined with Pregabalin, or Gabapentin coupled safely with low-dose TCAs. Always systematically monitor to avoid excessive central nervous system depression.</p>
+
+        <h2 class="section-title">13. Autonomic Neuropathy Interventions</h2>
+        <ul>
+            <li><strong>Orthostatic Hypotension:</strong> Prescribe high-grade compression stockings, maximize dietary salt/fluid intake safely, and implement Midodrine or Fludrocortisone safely if refractory.</li>
+            <li><strong>Gastroparesis management:</strong> Advise small, frequent dietary meals low in absolute fat and fiber. Utilize prokinetic therapy carefully (Metoclopramide, Domperidone, or Levosulpiride).</li>
+            <li><strong>Erectile Dysfunction:</strong> First-line Phosphodiesterase-5 inhibitors such as Sildenafil or Tadalafil.</li>
+        </ul>
+
+        <h2 class="section-title">14. Preventive Foot Care: Critical for General Practitioners</h2>
+        <p>Instruct patients on daily visual inspection for minor cracks, hidden ulcers, heavy calluses, or early fungal infection. Emphasize proper, loose-fitting therapeutic footwear, strictly avoiding walking barefoot anywhere, careful nail trimming, and complete smoking cessation to avoid compounding peripheral vascular disease.</p>
+
+        <h2 class="section-title">15. Nutritional & Supplement Approaches</h2>
+        <ul>
+            <li><strong>Alpha-Lipoic Acid (ALA):</strong> The best-studied biochemical supplement. Operating as a potent antioxidant at 600 mg/day, robust trials suggest it modestly improves both absolute pain scores and objective nerve conduction parameters.</li>
+            <li><strong>Methylcobalamin (Vitamin B12):</strong> Imperative at 1500 mcg/day if the patient has long-term Metformin usage or lab-confirmed deficiency.</li>
+            <li><strong>Acetyl-L-Carnitine:</strong> Possesses potential neuroregenerative properties, though clinical evidence remains mixed.</li>
+            <li><strong>Vitamin D & Omega-3 Fatty Acids:</strong> Correct structural deficiencies as low Vitamin D is associated with severe neuropathy scores; Omega-3 offers evolving anti-inflammatory support.</li>
+        </ul>
+
+        <h2 class="section-title">16. Alternative & Complementary Medicine</h2>
+        <p>Acupuncture shows modest evidence for structural pain control. Emerging phytotherapy research focuses heavily on standardized Curcumin, Benfotiamine (a lipid-soluble thiamine derivative that reduces advanced glycation pathway end-products), Quercetin, and Rosmarinic acid to suppress intracellular oxidative stress. Quality remains moderate and standardization lacks across formulations.</p>
+
+        <h2 class="section-title">17. New & Emerging Therapies</h2>
+        <ul>
+            <li><strong>Advanced Neuromodulation:</strong> Spinal Cord Stimulation (SCS), Peripheral Nerve Stimulation, and advanced TENS protocols. A comprehensive 2025 meta-analysis strongly demonstrates significant efficacy in highly refractory painful diabetic neuropathy profiles.</li>
+            <li><strong>Regenerative Medicine:</strong> Experimental evaluation of mesenchymal stem cells, targeted gene therapies, Schwann cell structural repair mechanisms, and direct neurotrophic growth factors.</li>
+            <li><strong>Targeted Molecular Therapies:</strong> Current research pipelines focus heavily on novel Nrf2 activators, anti-inflammatory cytokine modulators, mitochondrial-specific protection complexes, and the targeted inhibition of cellular ferroptosis.</li>
+        </ul>
+
+        <h2 class="section-title">18. Practical GP Stepwise Management Flow</h2>
+        <ol>
+            <li><strong>Step 1:</strong> Clinically confirm the presence of structural neuropathy.</li>
+            <li><strong>Step 2:</strong> Systematically exclude all secondary non-diabetic causes.</li>
+            <li><strong>Step 3:</strong> Optimize individual cardiometabolic risk parameters (HbA1c, Blood Pressure, Lipids, Weight, and Smoking status).</li>
+            <li><strong>Step 4:</strong> Promptly initiate tailored symptomatic pharmacological therapy.</li>
+            <li><strong>Step 5:</strong> Enforce strict, non-negotiable preventative foot protection strategies.</li>
+            <li><strong>Step 6:</strong> Actively monitor and manage patient sleep patterns, mood shifts, functional capacities, and falls risk.</li>
+        </ol>
+
+        <div class="pearl-box">
+            <h3 style="color: var(--primary-color); margin-bottom: 8px;">19. Key Clinical Pearls for the Physician</h3>
+            <ul>
+                <li>Absolute pain severity does <strong>NOT</strong> correlate linearly with the physical degree of nerve fiber loss. Some of the most advanced, high-risk neuropathy patients present with zero pain.</li>
+                <li>Complete loss of protective pain sensation drastically increases immediate silent ulceration and amputation risks.</li>
+                <li>Pure small fiber neuropathies can return entirely normal Nerve Conduction Studies (NCS).</li>
+                <li>Tight glycemic control prevents neuropathy progression much more effectively in Type 1 DM than in Type 2 DM; multifactorial metabolic risk reduction is vastly superior to glucose control alone.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">20. Evidence-Based Take-Home Message</h2>
+        <p>Currently, no universally proven curative reversal agent exists for long-standing, advanced diabetic neuropathy. However, timely, early clinical interventions can partially reverse early metabolic fiber dysfunction. The most superior clinical outcomes are consistently achieved via tightly integrated glycemic control, structured exercise therapy, weight optimization, aggressive management of concurrent cardiometabolic parameters, early individualized neuropathic pain control, and rigorous preventative foot care. Emerging disease-modifying therapies continue to expand our options by directly targeting oxidative stress cascades, neuroinflammation, mitochondrial failures, and nerve regeneration pathways.</p>
+
+        <footer>
+            <h3>Key References & Resources</h3>
+            <p style="margin-top: 10px;">
+                • <a href="https://professional.diabetes.org" target="_blank">American Diabetes Association (ADA) Professional Portal</a><br>
+                • <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank">National Center for Biotechnology Information (NCBI) PubMed</a><br>
+                • <a href="https://www.sciencedirect.com" target="_blank">ScienceDirect Medical Journals</a><br>
+                • <a href="https://link.springer.com" target="_blank">SpringerLink Clinical Publications</a>
+            </p>
+        </footer>
+    </main>
+
+</div>
+
+</body>
+</html>
+
